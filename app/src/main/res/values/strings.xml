@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">RecyclerViewStateExample</string>
+    <string name="detail_title">Product Details</string>
+    <string name="detail_placeholder_name">No product selected</string>
+    <string name="detail_placeholder_price">Price unavailable</string>
+    <string name="detail_placeholder_description">Select an item from the home shelves to view more information.</string>
+    <string name="detail_description_label">Description</string>
 </resources>
