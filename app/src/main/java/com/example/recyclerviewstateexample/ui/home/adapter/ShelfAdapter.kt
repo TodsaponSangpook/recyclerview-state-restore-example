@@ -1,12 +1,10 @@
 package com.example.recyclerviewstateexample.ui.home.adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.recyclerviewstateexample.R
+import com.example.recyclerviewstateexample.databinding.ItemShelfBinding
 import com.example.recyclerviewstateexample.model.ProductItem
 import com.example.recyclerviewstateexample.model.Shelf
 
@@ -16,9 +14,12 @@ class ShelfAdapter(
 ) : RecyclerView.Adapter<ShelfAdapter.ShelfViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ShelfViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_shelf, parent, false)
-        return ShelfViewHolder(view, onProductClick)
+        val binding = ItemShelfBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
+        return ShelfViewHolder(binding, onProductClick)
     }
 
     override fun onBindViewHolder(holder: ShelfViewHolder, position: Int) {
@@ -28,22 +29,24 @@ class ShelfAdapter(
     override fun getItemCount(): Int = shelves.size
 
     class ShelfViewHolder(
-        itemView: View,
+        private val binding: ItemShelfBinding,
         private val onProductClick: (ProductItem) -> Unit
-    ) : RecyclerView.ViewHolder(itemView) {
-
-        private val shelfTitle: TextView = itemView.findViewById(R.id.shelfTitleTextView)
-        private val itemsRecycler: RecyclerView = itemView.findViewById(R.id.itemsRecyclerView)
+    ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
-            itemsRecycler.layoutManager =
-                LinearLayoutManager(itemView.context, RecyclerView.HORIZONTAL, false)
-            itemsRecycler.setHasFixedSize(true)
+            binding.itemsRecyclerView.apply {
+                layoutManager = LinearLayoutManager(
+                    binding.root.context,
+                    RecyclerView.HORIZONTAL,
+                    false
+                )
+                setHasFixedSize(true)
+            }
         }
 
         fun bind(shelf: Shelf) {
-            shelfTitle.text = shelf.title
-            itemsRecycler.adapter = ProductAdapter(shelf.items, onProductClick)
+            binding.shelfTitleTextView.text = shelf.title
+            binding.itemsRecyclerView.adapter = ProductAdapter(shelf.items, onProductClick)
         }
     }
 }

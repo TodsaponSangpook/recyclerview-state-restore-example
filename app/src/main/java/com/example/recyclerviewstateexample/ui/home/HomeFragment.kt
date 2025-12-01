@@ -2,32 +2,43 @@ package com.example.recyclerviewstateexample.ui.home
 
 import android.os.Bundle
 import android.os.Parcelable
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.recyclerviewstateexample.R
 import com.example.recyclerviewstateexample.data.ShelfRepository
+import com.example.recyclerviewstateexample.databinding.FragmentHomeBinding
 import com.example.recyclerviewstateexample.model.ProductItem
 import com.example.recyclerviewstateexample.ui.detail.DetailFragment
 import com.example.recyclerviewstateexample.ui.home.adapter.ShelfAdapter
 
-class HomeFragment : Fragment(R.layout.fragment_home) {
+class HomeFragment : Fragment() {
 
     companion object {
         private const val KEY_LAYOUT_STATE = "key_layout_state"
     }
 
-    private var shelvesRecyclerView: RecyclerView? = null
+    private var _binding: FragmentHomeBinding? = null
+    private val binding get() = _binding!!
+
     private var shelvesLayoutManager: LinearLayoutManager? = null
     private var shelvesLayoutManagerState: Parcelable? = null
 
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        val recyclerView: RecyclerView = view.findViewById(R.id.shelvesRecyclerView)
-        shelvesRecyclerView = recyclerView
+        val recyclerView = binding.shelvesRecyclerView
 
         val layoutManager = LinearLayoutManager(requireContext())
         shelvesLayoutManager = layoutManager
@@ -44,16 +55,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         stateToRestore?.let { layoutManager.onRestoreInstanceState(it) }
     }
 
-    private fun navigateToDetail(product: ProductItem) {
-        parentFragmentManager.commit {
-            replace(
-                R.id.fragment_container_view,
-                DetailFragment.newInstance(product)
-            )
-            addToBackStack(DetailFragment.TAG)
-        }
-    }
-
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         val currentState = shelvesLayoutManager?.onSaveInstanceState() ?: shelvesLayoutManagerState
@@ -62,8 +63,18 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     override fun onDestroyView() {
         shelvesLayoutManagerState = shelvesLayoutManager?.onSaveInstanceState()
-        shelvesRecyclerView = null
         shelvesLayoutManager = null
+        _binding = null
         super.onDestroyView()
+    }
+
+    private fun navigateToDetail(product: ProductItem) {
+        parentFragmentManager.commit {
+            replace(
+                R.id.fragment_container_view,
+                DetailFragment.newInstance(product)
+            )
+            addToBackStack(DetailFragment.TAG)
+        }
     }
 }
