@@ -44,14 +44,15 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val recyclerView = binding.shelvesRecyclerView
 
         val layoutManager = LinearLayoutManager(requireContext())
         shelvesLayoutManager = layoutManager
 
-        recyclerView.layoutManager = layoutManager
-        recyclerView.setHasFixedSize(true)
-        recyclerView.adapter = shelfAdapter
+        binding.shelvesRecyclerView.apply {
+            this.layoutManager = layoutManager
+            setHasFixedSize(true)
+            adapter = shelfAdapter
+        }
 
         val restoredState = savedInstanceState?.getParcelable<Parcelable>(KEY_LAYOUT_STATE)
         val stateToRestore = shelvesLayoutManagerState ?: restoredState
