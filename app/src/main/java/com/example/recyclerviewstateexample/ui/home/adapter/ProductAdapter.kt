@@ -31,10 +31,10 @@ class ProductAdapter(
         private val onProductClick: (ProductItem) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: ProductItem) {
-            binding.productNameTextView.text = item.name
-            binding.productPriceTextView.text = item.formattedPrice
-            binding.root.setOnClickListener { onProductClick(item) }
+        fun bind(item: ProductItem) = with(binding) {
+            productNameTextView.text = item.name
+            productPriceTextView.text = item.formattedPrice
+            root.setOnClickListener { onProductClick(item) }
         }
     }
 }

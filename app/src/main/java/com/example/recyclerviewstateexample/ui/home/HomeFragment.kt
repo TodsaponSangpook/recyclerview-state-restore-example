@@ -26,6 +26,12 @@ class HomeFragment : Fragment() {
 
     private var shelvesLayoutManager: LinearLayoutManager? = null
     private var shelvesLayoutManagerState: Parcelable? = null
+    private val shelfAdapter by lazy {
+        ShelfAdapter(
+            shelves = ShelfRepository.getShelves(),
+            onProductClick = ::navigateToDetail
+        )
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -45,10 +51,7 @@ class HomeFragment : Fragment() {
 
         recyclerView.layoutManager = layoutManager
         recyclerView.setHasFixedSize(true)
-        recyclerView.adapter = ShelfAdapter(
-            shelves = ShelfRepository.getShelves(),
-            onProductClick = ::navigateToDetail
-        )
+        recyclerView.adapter = shelfAdapter
 
         val restoredState = savedInstanceState?.getParcelable<Parcelable>(KEY_LAYOUT_STATE)
         val stateToRestore = shelvesLayoutManagerState ?: restoredState
@@ -63,6 +66,7 @@ class HomeFragment : Fragment() {
 
     override fun onDestroyView() {
         shelvesLayoutManagerState = shelvesLayoutManager?.onSaveInstanceState()
+        binding.shelvesRecyclerView.adapter = null
         shelvesLayoutManager = null
         _binding = null
         super.onDestroyView()
